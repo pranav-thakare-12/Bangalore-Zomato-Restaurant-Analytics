@@ -1,56 +1,83 @@
-# Bangalore Zomato Restaurant Analytics — Power BI Project Kit
+# Bangalore Zomato Restaurant Analytics Dashboard
 
-## Dataset profile
-- Rows: 8,923
-- Columns after cleaning/derived fields: 23
-- Unique areas: 169
-- Dinner rating missing values: 5,325 (source uses "-" for unavailable ratings)
-- Delivery rating missing values: 1,131
-- Exact duplicate rows in source: 0
-- Restaurant names can repeat; use URL as the restaurant listing key where appropriate.
+An interactive Power BI dashboard built to analyze Bangalore restaurant data and understand restaurant distribution, customer ratings, cuisine trends, pricing, and service availability.
 
-## Important data caveats
-- The source has 8,923 restaurant listings. This is not a time-series dataset, so avoid time-trend claims.
-- Dinner and delivery ratings are converted to numeric; "-" is treated as blank, not zero.
-- Home delivery is highly prevalent in this extract (8,904 of 8,923 records). This slicer may have limited discriminatory value.
-- AverageCost is a numeric source field; confirm the source's serving basis before labeling it "per person".
-- The data contains restaurant names, URLs, addresses and phone numbers. Do not publish personal/private data; review whether phone numbers should be removed from a public GitHub repository.
-- The data appears to be a historical Zomato extract; do not describe it as live/current restaurant data.
+## Project Overview
 
-## Suggested report pages
+This project explores restaurant listings in Bangalore using Power BI, Power Query, and DAX. It transforms raw restaurant data into interactive visual reports to support data-driven insights.
 
-### Page 1 — Executive Overview
-- KPI cards: Restaurant Count, Average Restaurant Cost, Average Dinner Rating, Average Delivery Rating, Total Reviews.
-- Bar chart: Top 10 areas by restaurant count (Area Clean).
-- Bar chart: Restaurant count by rating band (create rating bands in Power Query or DAX).
-- Donut: Veg-only vs other restaurants.
-- Slicers: Area Clean, cuisine, Veg-only, takeaway, indoor seating.
+## Dataset Profile
 
-### Page 2 — Cuisine & Area Insights
-- Bar chart: Top cuisines (split Cuisines by comma into rows in a separate Cuisine Bridge table in Power Query).
-- Bar chart: Top 10 areas by average dinner rating.
-- Matrix: Area Clean by cuisine with restaurant count and average rating.
-- Slicers: Area Clean, cuisine, Veg-only.
+- **Total Records:** 8,923 restaurant listings
+- **Fields:** 23 columns after cleaning and derived fields
+- **Unique Areas:** 169
+- **Data Type:** Historical restaurant dataset
 
-### Page 3 — Ratings & Service Analysis
-- Scatter chart: Average Dinner Rating vs AverageCost; size = Total Reviews; details = Name.
-- Clustered bar: Average Dinner Rating vs Average Delivery Rating by area.
-- KPI cards: Home Delivery Restaurants, Takeaway Restaurants, Indoor Seating Restaurants, Vegetarian Only Restaurants.
-- Table: Restaurant, Area, Cuisines, Dinner Ratings, Delivery Ratings, AverageCost, Total Reviews, URL.
-- Slicers: rating range, area, service options.
+## Tools & Technologies
 
-## Setup
-1. Extract this ZIP to a stable folder, e.g. `C:\PowerBI\`.
-2. Open Power BI Desktop → Get Data → Text/CSV → select `Bangalore_Zomato_Cleaned.csv`.
-3. Load the table and rename it exactly **Bangalore Zomato** (the DAX measures use this name).
-4. Import `Bangalore_Zomato_Theme.json` via View → Themes → Browse for themes.
-5. Create measures by copying `DAX_Measures.dax` into Modeling → New measure, one measure at a time.
-6. Apply the page layouts above. Use URL as the unique listing identifier; do not use restaurant Name alone because names repeat.
-7. For cuisine analysis, duplicate the query, keep URL and Cuisines, split Cuisines by delimiter comma into rows, trim values, remove blanks, and name it **Restaurant Cuisine**. Relate it to the main table using URL (many-to-one from bridge to restaurant listing, or use a proper bridge design).
-8. Save the report as `Bangalore_Zomato_Analytics.pbix`.
+- Power BI Desktop
+- Power Query
+- DAX
+- Microsoft Excel / CSV
+- Data Cleaning and Data Visualization
 
-## Files
-- `Bangalore_Zomato_Cleaned.csv` — cleaned data for Power BI import.
-- `DAX_Measures.dax` — core measures.
-- `Power_Query_M_Code.pq` — starter M code (update the local file path before use).
-- `Bangalore_Zomato_Theme.json` — theme colors.
+## Dashboard Pages
+
+### 1. Restaurant Overview
+- Total Restaurants
+- Average Dinner Rating
+- Average Delivery Rating
+- Average Cost
+- Total Reviews
+- Home Delivery Availability
+- Top 10 Areas by Restaurant Count
+- Top 10 Cuisines by Restaurant Count
+- Top 10 Areas by Average Delivery Rating
+
+### 2. Customer & Rating Analysis
+- Top 10 Areas by Average Dinner Rating
+- Top 10 Restaurants by Total Reviews
+- Home Delivery Availability Distribution
+- Top 10 Restaurants by Average Cost
+- Top 10 Restaurants by Delivery Rating
+
+### 3. Restaurant Performance Analysis
+- Top 10 Restaurants by Dinner Rating
+- Restaurant Distribution by Cuisine
+- Dinner Rating vs Delivery Rating
+- Restaurant Cost vs Customer Reviews
+- Home Delivery Availability by Area
+
+## Key Features
+
+- Interactive Area and Cuisine slicers
+- Cross-page slicer synchronization
+- KPI cards and interactive charts
+- Data cleaning and transformation using Power Query
+- Custom DAX measures for business metrics
+
+## Repository Files
+
+- `Bangalore_Zomato_Analytics.pbix` – Power BI dashboard
+- `Bangalore_Zomato_Cleaned.csv` – Cleaned dataset
+- `DAX_Measures.dax` – DAX calculations
+- `Power_Query_M_Code.pq` – Power Query transformation code
+- Dashboard screenshots
+
+## Important Data Notes
+
+- This is a historical dataset, not live restaurant data.
+- Missing ratings are treated as blank values, not zero.
+- Home delivery availability is highly prevalent in this dataset.
+- AverageCost should not be interpreted as per-person cost without confirming the source definition.
+- Publicly shared datasets should not expose personal or private information.
+
+## Project Objective
+
+To demonstrate practical skills in data cleaning, data modeling, DAX calculations, interactive dashboard development, and analytical storytelling using Power BI.
+
+## Author
+
+**Pranav Thakare**
+
+GitHub: https://github.com/pranav-thakare-12
