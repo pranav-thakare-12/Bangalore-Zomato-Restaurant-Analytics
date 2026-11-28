@@ -1,0 +1,73 @@
+// Create these measures in the Bangalore Zomato table.
+
+Restaurant Count =
+DISTINCTCOUNT ( 'Bangalore Zomato'[URL] )
+
+Average Restaurant Cost =
+AVERAGE ( 'Bangalore Zomato'[AverageCost] )
+
+Average Dinner Rating =
+AVERAGE ( 'Bangalore Zomato'[Dinner Ratings] )
+
+Average Delivery Rating =
+AVERAGE ( 'Bangalore Zomato'[Delivery Ratings] )
+
+Total Dinner Reviews =
+SUM ( 'Bangalore Zomato'[Dinner Reviews] )
+
+Total Delivery Reviews =
+SUM ( 'Bangalore Zomato'[Delivery Reviews] )
+
+Total Reviews =
+SUM ( 'Bangalore Zomato'[Total Reviews] )
+
+Home Delivery Restaurants =
+CALCULATE (
+    [Restaurant Count],
+    'Bangalore Zomato'[IsHomeDelivery] = 1
+)
+
+Takeaway Restaurants =
+CALCULATE (
+    [Restaurant Count],
+    'Bangalore Zomato'[isTakeaway] = 1
+)
+
+Indoor Seating Restaurants =
+CALCULATE (
+    [Restaurant Count],
+    'Bangalore Zomato'[isIndoorSeating] = 1
+)
+
+Vegetarian Only Restaurants =
+CALCULATE (
+    [Restaurant Count],
+    'Bangalore Zomato'[isVegOnly] = 1
+)
+
+Home Delivery Share =
+DIVIDE ( [Home Delivery Restaurants], [Restaurant Count] )
+
+Takeaway Share =
+DIVIDE ( [Takeaway Restaurants], [Restaurant Count] )
+
+Restaurants With Dinner Rating =
+CALCULATE (
+    [Restaurant Count],
+    NOT ISBLANK ( 'Bangalore Zomato'[Dinner Ratings] )
+)
+
+Restaurants With Delivery Rating =
+CALCULATE (
+    [Restaurant Count],
+    NOT ISBLANK ( 'Bangalore Zomato'[Delivery Ratings] )
+)
+
+High Rated Restaurants =
+CALCULATE (
+    [Restaurant Count],
+    'Bangalore Zomato'[Dinner Ratings] >= 4
+)
+
+Average Reviews Per Restaurant =
+DIVIDE ( [Total Reviews], [Restaurant Count] )
